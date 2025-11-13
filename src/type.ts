@@ -17,6 +17,16 @@ export type Html2MdOptions = {
     tag: TagName,
     props: TagListenerProps
   ) => TagListenerReturnProps
+  // URL fetching options for SPA support
+  fetchOptions?: FetchHtmlOptions
+}
+
+export type FetchHtmlOptions = {
+  timeout?: number
+  headers?: Record<string, string>
+  waitAfterLoad?: number
+  customFetcher?: (url: string, options: FetchHtmlOptions) => Promise<string>
+  followRedirects?: boolean
 }
 
 export type TagOptions = {
